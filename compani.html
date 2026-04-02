@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compani — Restaurant Food Baked in a Bun · Bree'øsh</title>
+  <meta name="description" content="Compani is a distinctive artisan brioche bun, fully sealed with a gourmet filling. 20+ flavours. SALSA approved. Trusted by Liverpool FC, Avanti, and Booths.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Compani-specific ── */
+    .hero--compani {
+      background: #0e0a04;
+      min-height: 85vh;
+    }
+    .hero--compani .hero__bg {
+      background:
+        radial-gradient(ellipse at 60% 40%, rgba(200,130,42,0.2) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(139,58,26,0.1) 0%, transparent 45%);
+    }
+    .compani-wordmark {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 900;
+      color: var(--amber);
+      line-height: 0.9;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── Product intro split ── */
+    .product-intro {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      min-height: 480px;
+    }
+    .product-intro__text {
+      background: var(--ink);
+      color: var(--parchment);
+      padding: 5rem 4rem 5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .product-intro__callout {
+      background: var(--amber);
+      padding: 5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .product-intro__callout h3 {
+      font-family: var(--font-accent);
+      font-size: 1.8rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+    .feature-list {
+      list-style: none;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(26,16,8,0.12);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .feature-list li::before {
+      content: '→';
+      color: var(--rust);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    /* ── Why it works ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .why-block {
+      background: var(--cream);
+      padding: 2.5rem 2rem;
+      transition: background 0.2s;
+    }
+    .why-block:hover { background: var(--parchment); }
+    .why-block__num {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--amber);
+      opacity: 0.25;
+      line-height: 1;
+      margin-bottom: -0.5rem;
+    }
+    .why-block__title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+    .why-block__body { font-size: 0.88rem; color: var(--mid); line-height: 1.65; }
+
+    /* ── Flavour grid ── */
+    .flavour-section { background: var(--ink); }
+    .flavour-columns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .flavour-col { border-right: 1px solid rgba(255,255,255,0.06); }
+    .flavour-col:last-child { border-right: none; }
+    .flavour-col__heading {
+      padding: 1.5rem 1.5rem 1rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .flavour-col__list {
+      list-style: none;
+      padding: 0.75rem 0;
+    }
+    .flavour-col__list li {
+      padding: 0.55rem 1.5rem;
+      font-size: 0.88rem;
+      color: var(--light-mid);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: color 0.15s, background 0.15s;
+    }
+    .flavour-col__list li:hover {
+      color: var(--parchment);
+      background: rgba(200,130,42,0.06);
+    }
+
+    /* ── Operational benefits ── */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+    .ops-block {
+      background: var(--cream);
+      padding: 2.5rem;
+    }
+    .ops-block__icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .ops-block__title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+    .ops-block__body { font-size: 0.88rem; color: var(--mid); line-height: 1.65; }
+
+    /* ── Credentials bar ── */
+    .creds-bar {
+      background: var(--sage);
+      padding: 2.5rem 0;
+    }
+    .creds-bar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .cred-item {
+      text-align: center;
+      color: var(--parchment);
+    }
+    .cred-item__badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber-light);
+      margin-bottom: 0.3rem;
+    }
+    .cred-item__label {
+      font-family: var(--font-display);
+      font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .product-intro { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .flavour-columns { grid-template-columns: 1fr 1fr; }
+      .ops-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .flavour-columns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">bree<span>'</span>øsh</a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="compani.html" class="active">Compani</a></li>
+      <li><a href="nord-pickles.html">Nord:Pickles</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="hero hero--compani">
+  <div class="hero__bg"></div>
+  <div class="container hero__content">
+    <p class="eyebrow hero__eyebrow" data-hero>A Bree'øsh product</p>
+    <div class="compani-wordmark" data-hero>compani</div>
+    <p class="hero__sub" data-hero>
+      Restaurant food, baked in a bun. A distinctive artisan brioche, fully sealed around a gourmet filling. 20+ flavours. Ready to serve warm or cold.
+    </p>
+    <div class="hero__cta" data-hero>
+      <a href="contact.html" class="btn btn--amber">Request Samples</a>
+      <a href="#flavours" class="btn btn--outline-light">See All Flavours</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PRODUCT INTRO SPLIT
+════════════════════════════════════════ -->
+<div class="product-intro">
+  <div class="product-intro__text reveal">
+    <p class="eyebrow" style="margin-bottom:1rem;">What is a Compani?</p>
+    <h2 style="font-size:clamp(1.8rem,3vw,2.6rem); margin-bottom:1.2rem; color:var(--parchment);">
+      The format that changes<br>what "filled food" means.
+    </h2>
+    <p style="color:var(--light-mid); max-width:460px; line-height:1.75; margin-bottom:1.5rem; font-size:0.95rem;">
+      A Compani is not a pasty. It is not a sandwich. It is not a sausage roll. It is a handcrafted brioche bun — enriched dough that varies by flavour — fully sealed around a deeply filled, generously portioned gourmet filling.
+    </p>
+    <p style="color:var(--light-mid); max-width:460px; line-height:1.75; font-size:0.95rem;">
+      Every bun is hand-decorated, oven-baked inside and out, and arrives frozen with a 12-day fridge life once defrosted. It serves as it is — or plated up beautifully with a garnish and a side.
+    </p>
+  </div>
+  <div class="product-intro__callout reveal">
+    <h3>Think restaurant food — without the restaurant kitchen.</h3>
+    <ul class="feature-list">
+      <li>Long shelf life — chilled, frozen, or defrosted</li>
+      <li>Exquisite taste warm or cold</li>
+      <li>Not pastry — lower in fat than a traditional pie</li>
+      <li>Different doughs to complement each filling</li>
+      <li>Deep-filled, hand-prepped ingredients</li>
+      <li>Oven baked inside and out</li>
+      <li>Meat, fish, vegetarian &amp; vegan options</li>
+      <li>14 per case · 12-day fridge life after defrost</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     WHY IT WORKS (for operators)
+════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow reveal" style="margin-bottom:0.75rem;">For your operation</p>
+    <h2 class="reveal" style="font-size:clamp(2rem,3.5vw,2.8rem); margin-bottom:3rem;">
+      4 reasons Compani works for you.
+    </h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-block reveal">
+      <div class="why-block__num">01</div>
+      <div class="why-block__title">Premium pricing power</div>
+      <div class="why-block__body">A genuinely distinctive product commands a premium. Created to stand out — not compete on price.</div>
+    </div>
+    <div class="why-block reveal">
+      <div class="why-block__num">02</div>
+      <div class="why-block__title">Stronger margins</div>
+      <div class="why-block__body">Ready-to-eat format needs minimal labour. Looks great with a simple garnish, managed by any member of staff.</div>
+    </div>
+    <div class="why-block reveal">
+      <div class="why-block__num">03</div>
+      <div class="why-block__title">Operational simplicity</div>
+      <div class="why-block__body">Frozen delivery, long shelf life, no specialist equipment needed. Serve cold, or warm with an air fryer, microwave, panini press, or oven.</div>
+    </div>
+    <div class="why-block reveal">
+      <div class="why-block__num">04</div>
+      <div class="why-block__title">Real menu distinction</div>
+      <div class="why-block__body">Nothing else on the market looks or tastes like this. From all-day breakfast to lamb &amp; pistachio — every menu occasion covered.</div>
+    </div>
+    <div class="why-block reveal">
+      <div class="why-block__num">05</div>
+      <div class="why-block__title">All-day sales potential</div>
+      <div class="why-block__body">The range spans breakfast, lunch, dinner, and snacking. One product family that earns its place at every daypart.</div>
+    </div>
+    <div class="why-block reveal">
+      <div class="why-block__num">06</div>
+      <div class="why-block__title">Proven appeal</div>
+      <div class="why-block__body">Over 750,000 sold. 50+ national awards. Trusted by Liverpool FC, Avanti West Coast, and Booths supermarkets.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FLAVOUR MENU
+════════════════════════════════════════ -->
+<section class="section flavour-section" id="flavours">
+  <div class="container">
+    <p class="eyebrow reveal" style="margin-bottom:0.75rem;">The range</p>
+    <h2 class="reveal" style="font-size:clamp(2rem,3.5vw,2.8rem); color:var(--parchment); margin-bottom:3rem;">
+      From familiar to remarkable.
+    </h2>
+  </div>
+  <div class="flavour-columns">
+    <div class="flavour-col reveal">
+      <div class="flavour-col__heading">Meat</div>
+      <ul class="flavour-col__list">
+        <li>Chicken &amp; Chorizo</li>
+        <li>BBQ Pulled Pork</li>
+        <li>Turkey, Cranberry &amp; Walnut</li>
+        <li>Lamb, Apricot &amp; Chestnut</li>
+        <li>Lamb, Quince &amp; Pistachio</li>
+        <li>Haggis, Neeps &amp; Tatties</li>
+        <li>Ruben Salt Beef</li>
+        <li>All Day Breakfast</li>
+        <li>Butter Chicken Curry</li>
+        <li>Katsu Chicken Curry</li>
+      </ul>
+    </div>
+    <div class="flavour-col reveal">
+      <div class="flavour-col__heading">Fish</div>
+      <ul class="flavour-col__list">
+        <li>Salmon &amp; Cream Cheese</li>
+        <li>Sea Bass &amp; Cod</li>
+        <li>Celeriac &amp; Hake</li>
+      </ul>
+    </div>
+    <div class="flavour-col reveal">
+      <div class="flavour-col__heading">Vegetarian</div>
+      <ul class="flavour-col__list">
+        <li>Quatro Formaggio</li>
+        <li>Mushroom &amp; Spinach</li>
+        <li>Moroccan Veggie</li>
+        <li>Creamy Mushroom</li>
+        <li>Spring Onion &amp; Egg</li>
+        <li>Nutty Gruyère &amp; Olive</li>
+        <li>Beef, Sweetheart Cabbage &amp; Onion</li>
+        <li>Chana Saag Aloo</li>
+      </ul>
+    </div>
+    <div class="flavour-col reveal">
+      <div class="flavour-col__heading">Vegan</div>
+      <ul class="flavour-col__list">
+        <li>Moroccan Veggie (V)</li>
+        <li>Mushroom &amp; Spinach (V)</li>
+        <li>Chana Saag Aloo (V)</li>
+        <li style="opacity:0.45; font-style:italic;">& more in development</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     OPERATIONAL BENEFITS
+════════════════════════════════════════ -->
+<section class="section">
+  <div class="container" style="margin-bottom:2rem;">
+    <p class="eyebrow reveal" style="margin-bottom:0.75rem;">Operational detail</p>
+    <h2 class="reveal" style="font-size:clamp(2rem,3.5vw,2.8rem);">Built for the way you work.</h2>
+  </div>
+  <div class="ops-grid">
+    <div class="ops-block reveal">
+      <div class="ops-block__icon">🧊</div>
+      <div class="ops-block__title">Less Waste</div>
+      <div class="ops-block__body">Delivered frozen · 14 per case · 12-day fridge life after defrosting. You control exactly what you serve.</div>
+    </div>
+    <div class="ops-block reveal">
+      <div class="ops-block__icon">⚡</div>
+      <div class="ops-block__title">Lower Energy Use</div>
+      <div class="ops-block__body">After defrosting, serve cold or warm with an air fryer, microwave, panini grill, or oven. No specialist kitchen equipment required.</div>
+    </div>
+    <div class="ops-block reveal">
+      <div class="ops-block__icon">☀️</div>
+      <div class="ops-block__title">All-Day Serving</div>
+      <div class="ops-block__body">As it is · as a take-away · plated with a garnish · bulked up to a main meal with sides. The same product works at breakfast, lunch, and dinner.</div>
+    </div>
+    <div class="ops-block reveal">
+      <div class="ops-block__icon">👥</div>
+      <div class="ops-block__title">Lower Labour</div>
+      <div class="ops-block__body">Ready-to-eat format. Looks exceptional with just a simple garnish. No specialist skills needed — any team member can serve it beautifully.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CREDENTIALS BAR
+════════════════════════════════════════ -->
+<div class="creds-bar">
+  <div class="creds-bar__inner">
+    <div class="cred-item">
+      <div class="cred-item__badge">Food Safety</div>
+      <div class="cred-item__label">SALSA Approved</div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-item__badge">Storage &amp; Distribution</div>
+      <div class="cred-item__label">BRCGS Certified</div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-item__badge">Production</div>
+      <div class="cred-item__label">Chef-owned bakery</div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-item__badge">Volume</div>
+      <div class="cred-item__label">Scale capacity available</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     CTA
+════════════════════════════════════════ -->
+<section class="section section--dark" style="text-align:center;">
+  <div class="container">
+    <p class="eyebrow reveal" style="margin-bottom:1rem;">Next step</p>
+    <h2 class="reveal" style="font-size:clamp(2rem,4vw,3.2rem); color:var(--parchment); margin-bottom:1rem; max-width:520px; margin-left:auto; margin-right:auto;">
+      Try it before you list it.
+    </h2>
+    <p class="reveal" style="max-width:420px; margin:0 auto 2.5rem; color:var(--light-mid); font-size:1rem;">
+      Samples are the fastest way to understand what makes Compani different. Leeza handles every request personally.
+    </p>
+    <div class="reveal" style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn--amber">Request Samples</a>
+      <a href="nord-pickles.html" class="btn btn--outline-light">See Nord:Pickles →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__logo">bree<span>'</span>øsh</div>
+        <p class="footer__tagline">
+          Unit 4C, Sheffield Wholesale Markets<br>
+          Parkway Drive, Sheffield S9 4WN<br><br>
+          SALSA Approved · BRCGS Certified
+        </p>
+      </div>
+      <div>
+        <div class="footer__heading">Our ranges</div>
+        <ul class="footer__links">
+          <li><a href="compani.html">Compani — Filled Buns</a></li>
+          <li><a href="nord-pickles.html">Nord:Pickles — Fermented Salads</a></li>
+          <li><a href="contact.html">Request Samples</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__heading">Contact</div>
+        <ul class="footer__links">
+          <li><a href="mailto:leeza@breeosh.co.uk">leeza@breeosh.co.uk</a></li>
+          <li><a href="tel:07944277860">07944 277 860</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Bree'øsh Ltd. All rights reserved.</span>
+      <span>Sheffield, England</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

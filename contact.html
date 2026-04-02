@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Samples · Bree'øsh</title>
+  <meta name="description" content="Request samples of Compani or Nord:Pickles. Leeza answers every enquiry personally. Sheffield Wholesale Markets, S9 4WN.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - var(--nav-h));
+    }
+    .contact-left {
+      background: var(--ink);
+      padding: 6rem 4rem 4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-left::before {
+      content: 'get\Ain touch';
+      white-space: pre;
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: 9rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.03);
+      bottom: -2rem;
+      left: -1rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .contact-left h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--parchment);
+      margin-bottom: 1.5rem;
+      max-width: 420px;
+    }
+    .contact-left h1 em { color: var(--amber); font-style: italic; }
+    .contact-left p {
+      color: var(--light-mid);
+      max-width: 400px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .contact-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+    .contact-item__icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(200,130,42,0.3);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-item__label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.25rem;
+    }
+    .contact-item__value {
+      color: var(--parchment);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .contact-item__value a {
+      color: var(--parchment);
+      transition: color 0.2s;
+    }
+    .contact-item__value a:hover { color: var(--amber); }
+
+    /* Form side */
+    .contact-right {
+      background: var(--warm-white);
+      padding: 6rem 3rem 4rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .contact-right h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-right p {
+      font-size: 0.9rem;
+      color: var(--mid);
+      margin-bottom: 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 0.5rem;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(26,16,8,0.15);
+      background: var(--warm-white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(200,130,42,0.1);
+    }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-select { cursor: pointer; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-checkbox-group { display: flex; flex-direction: column; gap: 0.6rem; }
+    .form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--mid);
+    }
+    .form-checkbox input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .form-submit {
+      margin-top: 0.5rem;
+      width: 100%;
+      padding: 1rem;
+      background: var(--amber);
+      border: none;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--amber-light); }
+
+    .form-note {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--light-mid);
+      line-height: 1.6;
+    }
+
+    /* Credentials strip at bottom */
+    .creds-bottom {
+      background: var(--cream);
+      padding: 2.5rem 0;
+    }
+    .creds-bottom__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .cred-pair { text-align: center; }
+    .cred-pair__title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+    .cred-pair__sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    @media (max-width: 768px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .contact-left { padding: 5rem 1.5rem 3rem; }
+      .contact-right { padding: 3rem 1.5rem; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav nav--scrolled">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">bree<span>'</span>øsh</a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="compani.html">Compani</a></li>
+      <li><a href="nord-pickles.html">Nord:Pickles</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div style="padding-top:var(--nav-h);">
+  <div class="contact-layout">
+
+    <!-- LEFT: Contact info -->
+    <div class="contact-left">
+      <p class="eyebrow reveal" style="margin-bottom:1rem;">Get in touch</p>
+      <h1 class="reveal">
+        Let's talk<br><em>great food.</em>
+      </h1>
+      <p class="reveal">
+        Whether you're a buyer, a chef, a hotel, or a retailer — if you're looking for something genuinely different, we'd love to hear from you. Leeza answers every enquiry personally.
+      </p>
+      <div class="contact-detail reveal">
+        <div class="contact-item">
+          <div class="contact-item__icon">✉</div>
+          <div>
+            <div class="contact-item__label">Email</div>
+            <div class="contact-item__value">
+              <a href="mailto:leeza@breeosh.co.uk">leeza@breeosh.co.uk</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon">📞</div>
+          <div>
+            <div class="contact-item__label">Phone</div>
+            <div class="contact-item__value">
+              <a href="tel:07944277860">07944 277 860</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon">📍</div>
+          <div>
+            <div class="contact-item__label">Bakery</div>
+            <div class="contact-item__value">
+              Unit 4C, Sheffield Wholesale Markets<br>
+              Parkway Drive, Sheffield S9 4WN
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Sample request form -->
+    <div class="contact-right">
+      <h2 class="reveal">Request Samples</h2>
+      <p class="reveal">Tell us a little about your business and what you're looking for. We'll be in touch quickly.</p>
+
+      <form class="reveal" action="mailto:leeza@breeosh.co.uk" method="post" enctype="text/plain">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="name">Your name</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Jane Smith" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="company">Company / Organisation</label>
+            <input class="form-input" type="text" id="company" name="company" placeholder="The Crown Hotel">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="email">Email address</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="jane@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone (optional)</label>
+            <input class="form-input" type="tel" id="phone" name="phone" placeholder="07700 000000">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="type">Type of business</label>
+          <select class="form-select" id="type" name="type">
+            <option value="">Please select…</option>
+            <option>Hotel / Hospitality</option>
+            <option>Restaurant / Café</option>
+            <option>Retail / Deli</option>
+            <option>Travel Catering</option>
+            <option>Stadium / Events</option>
+            <option>Wholesale / Distribution</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">I'm interested in…</label>
+          <div class="form-checkbox-group">
+            <label class="form-checkbox">
+              <input type="checkbox" name="interest" value="compani">
+              Compani filled buns
+            </label>
+            <label class="form-checkbox">
+              <input type="checkbox" name="interest" value="pickles">
+              Nord:Pickles fermented salads
+            </label>
+            <label class="form-checkbox">
+              <input type="checkbox" name="interest" value="both">
+              Both ranges
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Anything else?</label>
+          <textarea class="form-textarea" id="message" name="message" placeholder="Tell us about your requirements, volume needs, or any questions you have…"></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">Send Request →</button>
+        <p class="form-note">We typically respond within one working day. Leeza handles every enquiry herself.</p>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<!-- Credentials -->
+<div class="creds-bottom">
+  <div class="container">
+    <div class="creds-bottom__inner">
+      <div class="cred-pair">
+        <div class="cred-pair__title">SALSA Approved</div>
+        <div class="cred-pair__sub">Food Safety</div>
+      </div>
+      <div class="cred-pair">
+        <div class="cred-pair__title">BRCGS Certified</div>
+        <div class="cred-pair__sub">Storage &amp; Distribution</div>
+      </div>
+      <div class="cred-pair">
+        <div class="cred-pair__title">50+ Awards</div>
+        <div class="cred-pair__sub">National recognition</div>
+      </div>
+      <div class="cred-pair">
+        <div class="cred-pair__title">Chef-owned</div>
+        <div class="cred-pair__sub">Bakery &amp; kitchen</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__logo">bree<span>'</span>øsh</div>
+        <p class="footer__tagline">
+          Unit 4C, Sheffield Wholesale Markets<br>
+          Parkway Drive, Sheffield S9 4WN
+        </p>
+      </div>
+      <div>
+        <div class="footer__heading">Our ranges</div>
+        <ul class="footer__links">
+          <li><a href="compani.html">Compani — Filled Buns</a></li>
+          <li><a href="nord-pickles.html">Nord:Pickles — Fermented Salads</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__heading">Contact</div>
+        <ul class="footer__links">
+          <li><a href="mailto:leeza@breeosh.co.uk">leeza@breeosh.co.uk</a></li>
+          <li><a href="tel:07944277860">07944 277 860</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Bree'øsh Ltd. All rights reserved.</span>
+      <span>Sheffield, England</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

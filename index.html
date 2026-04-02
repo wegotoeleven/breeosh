@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bree'øsh — The Sheffield Artisan Bakery</title>
+  <meta name="description" content="Award-winning artisan food from Sheffield. Handcrafted filled buns, fermented salads, and bold flavours — made by people who have been doing this for decades.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Index-specific ── */
+    .hero--home {
+      background: var(--ink);
+    }
+    .hero--home .hero__bg {
+      background:
+        radial-gradient(ellipse at 75% 45%, rgba(200,130,42,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 75%, rgba(139,58,26,0.14) 0%, transparent 50%);
+    }
+
+    /* Decorative circle behind headline */
+    .hero__ring {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(320px, 42vw, 560px);
+      height: clamp(320px, 42vw, 560px);
+      border-radius: 50%;
+      border: 1px solid rgba(200,130,42,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero__ring::before {
+      content: '';
+      width: 85%;
+      height: 85%;
+      border-radius: 50%;
+      border: 1px solid rgba(200,130,42,0.12);
+    }
+    .hero__ring-text {
+      position: absolute;
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--amber);
+      opacity: 0.6;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    /* ── Story section ── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 0;
+    }
+    .story-text {
+      padding: 6rem 4rem 6rem 2rem;
+    }
+    .story-visual {
+      background: var(--amber);
+      padding: 5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .story-visual::before {
+      content: '1812';
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: 10rem;
+      font-weight: 900;
+      color: rgba(26,16,8,0.08);
+      bottom: -2rem;
+      right: -1rem;
+      line-height: 1;
+    }
+    .story-visual__quote {
+      font-family: var(--font-accent);
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+    .story-visual__attr {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(26,16,8,0.6);
+    }
+
+    /* ── Timeline ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+    }
+    .timeline__item {
+      position: relative;
+      padding: 0 0 2.5rem 2rem;
+    }
+    .timeline__item::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 0.55rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+    .timeline__year {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.3rem;
+    }
+    .timeline__event {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+    }
+    .timeline__detail { font-size: 0.88rem; color: var(--mid); line-height: 1.6; }
+
+    /* ── Brands showcase ── */
+    .brands-section {
+      background: var(--cream);
+      padding: 5rem 0;
+    }
+    .brands-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 3rem;
+    }
+    .brand-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem;
+    }
+    .brand-card--compani { background: var(--ink); }
+    .brand-card--pickles { background: var(--sage); }
+    .brand-card__bg-text {
+      position: absolute;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 8rem;
+      line-height: 1;
+      opacity: 0.06;
+      color: var(--parchment);
+      top: 1rem;
+      left: 1.5rem;
+      white-space: nowrap;
+    }
+    .brand-card__eyebrow { color: var(--amber); margin-bottom: 0.75rem; }
+    .brand-card--pickles .brand-card__eyebrow { color: var(--amber-light); }
+    .brand-card__name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 2.4rem;
+      color: var(--parchment);
+      margin-bottom: 0.75rem;
+    }
+    .brand-card__desc {
+      font-size: 0.9rem;
+      color: var(--light-mid);
+      margin-bottom: 1.5rem;
+      max-width: 340px;
+      line-height: 1.65;
+    }
+
+    /* ── Customers ── */
+    .customers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .customer-block {
+      background: var(--cream);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .customer-block:hover { background: var(--parchment); }
+    .customer-block__icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .customer-block__name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .customer-block__type {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    /* ── Flavour marquee ── */
+    .marquee-section {
+      background: var(--amber);
+      overflow: hidden;
+      padding: 1.2rem 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marqueeScroll 35s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink);
+      padding: 0 2rem;
+      opacity: 0.75;
+    }
+    .marquee-item::after {
+      content: '·';
+      margin-left: 2rem;
+      opacity: 0.4;
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 768px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .story-text { padding: 3rem 1.5rem; }
+      .brands-cards { grid-template-columns: 1fr; }
+      .customers-grid { grid-template-columns: 1fr 1fr; }
+      .hero__ring { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">bree<span>'</span>øsh</a>
+    <ul class="nav__links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="compani.html">Compani</a></li>
+      <li><a href="nord-pickles.html">Nord:Pickles</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="hero hero--home">
+  <div class="hero__bg"></div>
+  <div class="hero__ring">
+    <span class="hero__ring-text">Sheffield<br>made</span>
+  </div>
+  <div class="container hero__content">
+    <p class="eyebrow hero__eyebrow" data-hero>Award-winning artisan food · Sheffield, England</p>
+    <h1 class="hero__title" data-hero>
+      Six generations<br>of knowing how<br><em>food should taste.</em>
+    </h1>
+    <p class="hero__sub" data-hero>
+      We make exceptional filled buns and fermented salads for people who take food seriously — built on a baking tradition that began in St Petersburg in 1812.
+    </p>
+    <div class="hero__cta" data-hero>
+      <a href="compani.html" class="btn btn--amber">Explore Compani</a>
+      <a href="contact.html" class="btn btn--outline-light">Request Samples</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     STATS
+════════════════════════════════════════ -->
+<div class="stats-grid section--dark">
+  <div class="stat-block reveal">
+    <div class="stat-block__num">750k+</div>
+    <div class="stat-block__label">Sold to consumers & trade</div>
+  </div>
+  <div class="stat-block reveal">
+    <div class="stat-block__num">50+</div>
+    <div class="stat-block__label">National food awards</div>
+  </div>
+  <div class="stat-block reveal">
+    <div class="stat-block__num">20+</div>
+    <div class="stat-block__label">Flavours in the range</div>
+  </div>
+  <div class="stat-block reveal">
+    <div class="stat-block__num">1812</div>
+    <div class="stat-block__label">When it all began</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     FLAVOUR MARQUEE
+════════════════════════════════════════ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <!-- doubled for seamless loop -->
+    <span class="marquee-item">Chicken &amp; Chorizo</span>
+    <span class="marquee-item">Smoked Salmon &amp; Cream Cheese</span>
+    <span class="marquee-item">Katsu Chicken Curry</span>
+    <span class="marquee-item">Haggis, Neeps &amp; Tatties</span>
+    <span class="marquee-item">Lamb, Apricot &amp; Chestnut</span>
+    <span class="marquee-item">Chana Saag Aloo</span>
+    <span class="marquee-item">BBQ Pulled Pork</span>
+    <span class="marquee-item">Quatro Formaggio</span>
+    <span class="marquee-item">Sea Bass &amp; Cod</span>
+    <span class="marquee-item">Moroccan Veggie</span>
+    <span class="marquee-item">Chicken &amp; Chorizo</span>
+    <span class="marquee-item">Smoked Salmon &amp; Cream Cheese</span>
+    <span class="marquee-item">Katsu Chicken Curry</span>
+    <span class="marquee-item">Haggis, Neeps &amp; Tatties</span>
+    <span class="marquee-item">Lamb, Apricot &amp; Chestnut</span>
+    <span class="marquee-item">Chana Saag Aloo</span>
+    <span class="marquee-item">BBQ Pulled Pork</span>
+    <span class="marquee-item">Quatro Formaggio</span>
+    <span class="marquee-item">Sea Bass &amp; Cod</span>
+    <span class="marquee-item">Moroccan Veggie</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     STORY
+════════════════════════════════════════ -->
+<section>
+  <div class="story-grid">
+    <div class="story-text reveal">
+      <p class="eyebrow" style="margin-bottom:1.2rem;">Our Story</p>
+      <h2 style="font-size:clamp(2rem,4vw,3rem); margin-bottom:1.5rem; max-width:420px;">
+        A family recipe. <em style="font-style:italic; color:var(--amber);">A Sheffield kitchen.</em> A very serious love of food.
+      </h2>
+      <p style="color:var(--mid); margin-bottom:1.5rem; max-width:480px;">
+        Leeza Murina learned to bake from her grandfather at the age of eight, in a family whose baking heritage stretches back six generations to a St Petersburg bakery founded in 1812. She brought that knowledge to Sheffield, where she and her husband Steve Jones — armed with a London Business School MBA and an equal obsession with flavour — began selling hand-crafted filled buns at the Moor Market.
+      </p>
+      <p style="color:var(--mid); margin-bottom:2.5rem; max-width:480px;">
+        What followed was over fifty national food awards, partnerships with Liverpool FC, Avanti West Coast, and Booths supermarkets, and a reputation for making food that looks beautiful and tastes extraordinary. The product has evolved; the craft has not.
+      </p>
+      <a href="contact.html" class="btn btn--outline-dark">Get in touch</a>
+    </div>
+    <div class="story-visual">
+      <p class="story-visual__quote">
+        "We wanted to make food that earns its place on the plate — something that looks handmade because it is, and tastes like it was made by someone who cares. Because it was."
+      </p>
+      <p class="story-visual__attr">— Leeza Murina, Founder</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     TIMELINE
+════════════════════════════════════════ -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="two-col" style="gap:4rem; align-items:start;">
+      <div class="reveal">
+        <p class="eyebrow" style="margin-bottom:1rem;">The journey</p>
+        <h2 style="font-size:clamp(2rem,3.5vw,2.8rem); max-width:340px;">
+          Decades in the making.
+        </h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline__item">
+          <div class="timeline__year">1812</div>
+          <div class="timeline__event">The family bakery opens in St Petersburg</div>
+          <div class="timeline__detail">Leeza's ancestors begin a tradition of handcrafted filled pastries that will survive six generations.</div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__year">1993</div>
+          <div class="timeline__event">First stall at Sheffield's Moor Market</div>
+          <div class="timeline__detail">What begins as a hobby — Russian pies for dinner parties and farmers markets — quickly outgrows a domestic kitchen.</div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__year">2017</div>
+          <div class="timeline__event">The Russian Food Company formally launches</div>
+          <div class="timeline__detail">Leeza and Steve launch commercially, winning the Sheffield Y-Accelerator programme and securing their first major investment.</div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__year">2018–2023</div>
+          <div class="timeline__event">Awards, retail & foodservice growth</div>
+          <div class="timeline__detail">Great Taste stars, British Pie Awards, Speciality Food New Producer Award. Supply to Liverpool FC, Avanti West Coast, Booths.</div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__year">Now</div>
+          <div class="timeline__event">Bree'øsh — the next chapter</div>
+          <div class="timeline__detail">A new name; the same kitchen, the same hands, the same standard. Two product ranges: Compani and Nord:Pickles.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     OUR BRANDS
+════════════════════════════════════════ -->
+<section class="brands-section">
+  <div class="container">
+    <p class="eyebrow reveal" style="margin-bottom:0.75rem;">What we make</p>
+    <h2 class="reveal" style="font-size:clamp(2rem,4vw,3rem); max-width:520px;">
+      Two ranges. One kitchen. <em style="color:var(--amber);">Uncompromising quality.</em>
+    </h2>
+  </div>
+  <div class="brands-cards">
+    <div class="brand-card brand-card--compani">
+      <div class="brand-card__bg-text">compani</div>
+      <p class="eyebrow brand-card__eyebrow">Filled artisan buns</p>
+      <h3 class="brand-card__name">compani</h3>
+      <p class="brand-card__desc">
+        A distinctive artisan brioche bun, fully sealed with a gourmet filling inside. Think restaurant food, baked in a bun. 20+ flavours. SALSA approved. Suitable for hospitality, retail, and travel catering.
+      </p>
+      <a href="compani.html" class="btn btn--amber">Discover Compani →</a>
+    </div>
+    <div class="brand-card brand-card--pickles">
+      <div class="brand-card__bg-text">pickles</div>
+      <p class="eyebrow brand-card__eyebrow">Fermented salads & slaws</p>
+      <h3 class="brand-card__name">nørd:pickles</h3>
+      <p class="brand-card__desc">
+        Small-batch, long-life fermented and pickled vegetables inspired by bold, sharp, Eastern European flavour traditions. The perfect accompaniment — or a standalone deli offer.
+      </p>
+      <a href="nord-pickles.html" class="btn btn--outline-light">Discover Nord:Pickles →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CUSTOMERS
+════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow reveal" style="margin-bottom:0.75rem; text-align:center;">Trusted by</p>
+    <h2 class="reveal" style="font-size:clamp(1.8rem,3.5vw,2.8rem); text-align:center; margin-bottom:3rem;">
+      From a Sheffield market to first-class carriages.
+    </h2>
+  </div>
+  <div class="customers-grid">
+    <div class="customer-block reveal">
+      <div class="customer-block__icon">🏟</div>
+      <div class="customer-block__name">Liverpool FC</div>
+      <div class="customer-block__type">Large scale hospitality</div>
+    </div>
+    <div class="customer-block reveal">
+      <div class="customer-block__icon">🚆</div>
+      <div class="customer-block__name">Avanti West Coast</div>
+      <div class="customer-block__type">First class travel</div>
+    </div>
+    <div class="customer-block reveal">
+      <div class="customer-block__icon">🛒</div>
+      <div class="customer-block__name">Booths</div>
+      <div class="customer-block__type">High-end retail · 27 stores</div>
+    </div>
+    <div class="customer-block reveal">
+      <div class="customer-block__icon">🏔</div>
+      <div class="customer-block__name">Clansman at Loch Ness</div>
+      <div class="customer-block__type">Boutique hospitality</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     AWARDS
+════════════════════════════════════════ -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <p class="eyebrow" style="margin-bottom:0.75rem;">Recognition</p>
+      <h2 style="font-size:clamp(2rem,3.5vw,2.8rem);">Over 50 national food awards.</h2>
+    </div>
+    <div class="awards-strip reveal">
+      <div class="award-badge">
+        <div class="award-badge__icon">GREAT<br>TASTE<br>★★★</div>
+        <div class="award-badge__label">Great Taste 2018</div>
+      </div>
+      <div class="award-badge">
+        <div class="award-badge__icon">GREAT<br>TASTE<br>★★</div>
+        <div class="award-badge__label">Great Taste 2023</div>
+      </div>
+      <div class="award-badge">
+        <div class="award-badge__icon">NEW<br>PROD<br>AWARD</div>
+        <div class="award-badge__label">Speciality Food 2018</div>
+      </div>
+      <div class="award-badge">
+        <div class="award-badge__icon">BRIT<br>PIE<br>CHAMP</div>
+        <div class="award-badge__label">British Pie Awards</div>
+      </div>
+      <div class="award-badge">
+        <div class="award-badge__icon">BEST<br>PROD<br>GOLD</div>
+        <div class="award-badge__label">Scotland 2020</div>
+      </div>
+      <div class="award-badge">
+        <div class="award-badge__icon">BEST<br>FESTIVE<br>PIE</div>
+        <div class="award-badge__label">British Baker 2019</div>
+      </div>
+      <div class="award-badge">
+        <div class="award-badge__icon">SCOT<br>VEGAN<br>WIN</div>
+        <div class="award-badge__label">Scottish Vegan 2021</div>
+      </div>
+      <div class="award-badge" style="opacity:0.45;">
+        <div class="award-badge__icon" style="border-color:var(--light-mid); color:var(--light-mid);">&amp;<br>more</div>
+        <div class="award-badge__label">50+ in total</div>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:3.5rem;">
+      <p class="pull-quote" style="color:var(--parchment); max-width:640px;">
+        "What pleased us was looking at who was behind some of the other winners — global corporations, international baking leaders. For us, it needed just Leeza and a bakery operation."
+      </p>
+      <p style="margin-top:1rem; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--light-mid);">— Steve Jones, Co-founder</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CTA
+════════════════════════════════════════ -->
+<section class="section section--amber">
+  <div class="container" style="text-align:center;">
+    <p class="eyebrow reveal" style="color:rgba(26,16,8,0.6); margin-bottom:1rem;">Work with us</p>
+    <h2 class="reveal" style="font-size:clamp(2rem,4vw,3.2rem); margin-bottom:1rem; max-width:520px; margin-left:auto; margin-right:auto;">
+      Ready to taste the difference?
+    </h2>
+    <p class="reveal" style="max-width:440px; margin:0 auto 2.5rem; color:rgba(26,16,8,0.7); font-size:1.05rem;">
+      Request samples, discuss a listing, or just talk food. Leeza answers every enquiry personally.
+    </p>
+    <div class="reveal" style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn--outline-dark">Request Samples</a>
+      <a href="compani.html" class="btn btn--outline-dark">See the Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__logo">bree<span>'</span>øsh</div>
+        <p class="footer__tagline">
+          Unit 4C, Sheffield Wholesale Markets<br>
+          Parkway Drive, Sheffield S9 4WN<br><br>
+          SALSA Approved · BRCGS Certified
+        </p>
+      </div>
+      <div>
+        <div class="footer__heading">Our ranges</div>
+        <ul class="footer__links">
+          <li><a href="compani.html">Compani — Filled Buns</a></li>
+          <li><a href="nord-pickles.html">Nord:Pickles — Fermented Salads</a></li>
+          <li><a href="contact.html">Request Samples</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__heading">Contact</div>
+        <ul class="footer__links">
+          <li><a href="mailto:leeza@breeosh.co.uk">leeza@breeosh.co.uk</a></li>
+          <li><a href="tel:07944277860">07944 277 860</a></li>
+          <li style="margin-top:1rem; opacity:0.6; font-size:0.8rem;">Leeza answers every enquiry personally.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Bree'øsh Ltd. All rights reserved.</span>
+      <span>Sheffield, England</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
